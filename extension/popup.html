@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { 
+      width: 250px; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      padding: 15px; 
+      background: #0f0f0f; 
+      color: #fff; 
+      margin: 0;
+    }
+    h3 { 
+      margin-top: 0; 
+      color: #ff0000; 
+      text-align: center; 
+      font-weight: 600;
+    }
+    select, button { 
+      width: 100%; 
+      margin-top: 12px; 
+      padding: 10px; 
+      border-radius: 8px; 
+      border: none; 
+      font-size: 14px; 
+      box-sizing: border-box;
+    }
+    select { 
+      background: #272727; 
+      color: white; 
+      outline: none;
+    }
+    button { 
+      background: #ff0000; 
+      color: white; 
+      font-weight: bold; 
+      cursor: pointer; 
+      transition: background 0.2s, transform 0.1s; 
+    }
+    button:hover { 
+      background: #cc0000; 
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    button:disabled { 
+      background: #555; 
+      cursor: not-allowed; 
+      transform: none;
+    }
+    #status { 
+      margin-top: 15px; 
+      font-size: 12px; 
+      text-align: center; 
+      color: #aaa; 
+    }
+  </style>
+</head>
+<body>
+  <h3>Audio Downloader</h3>
+  <select id="format">
+    <option value="mp3">High Quality MP3 (320kbps)</option>
+    <option value="wav">Lossless WAV</option>
+  </select>
+  <button id="downloadBtn">Download Audio</button>
+  <div id="status">Waiting for YouTube video...</div>
+  <script src="popup.js"></script>
+</body>
+</html>
