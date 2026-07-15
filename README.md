@@ -8,7 +8,7 @@ WAVS is a powerful browser extension and lightweight Node.js backend designed to
 
 ## Key Features
 
-- **Instant Audio Extraction:** Download any YouTube video as an audio file directly from your browser with a single click.
+- **Instant Audio Extraction:** Download any YouTube video as an audio file named exactly after the video's original title with a single click.
 - **Premium Formats:** Choose between High-Quality MP3 (320kbps) for optimized storage or Lossless WAV for pure, uncompressed audio.
 - **Real-Time Progress Tracking:** Monitor exact download percentages, file sizes, and conversion statuses directly within the extension popup via Server-Sent Events (SSE).
 - **Self-Contained Processing:** Built with `yt-dlp-exec` and `ffmpeg-static`, meaning no external system dependencies are required. The backend handles everything out of the box.

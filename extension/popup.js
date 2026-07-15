@@ -45,7 +45,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       // Open the local backend download URL in a new background tab
       // This will trigger the file download from the server
-      const backendUrl = `http://localhost:3000/download?url=${encodeURIComponent(url)}&format=${format}&jobId=${jobId}`;
+      const videoTitle = tab.title ? tab.title.replace(/ - YouTube$/, '') : 'youtube_audio';
+      const backendUrl = `http://localhost:3000/download?url=${encodeURIComponent(url)}&format=${format}&jobId=${jobId}&title=${encodeURIComponent(videoTitle)}`;
       chrome.tabs.create({ url: backendUrl, active: false });
     };
   } else {

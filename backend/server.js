@@ -100,12 +100,16 @@ app.get('/download', (req, res) => {
             if (downloadedFile) {
                 const filePath = path.join(DOWNLOAD_DIR, downloadedFile);
                 
+                // Get and sanitize requested filename
+                const clientTitle = req.query.title ? req.query.title.replace(/[\\/:*?"<>|]/g, '_') : 'youtube_audio';
+                const filename = `${clientTitle}.${format}`;
+                
                 // Send file to browser
-                res.download(filePath, `youtube_audio.${format}`, (err) => {
+                res.download(filePath, filename, (err) => {
                     if (err) {
                         console.error("Error sending file to client:", err);
                     } else {
-                        console.log('File successfully sent to client.');
+                        console.log(`File successfully sent to client: ${filename}`);
                     }
                     if (jobId && sseClients[jobId]) {
                         sseClients[jobId].write(`data: ${JSON.stringify({ status: 'done' })}\n\n`);
